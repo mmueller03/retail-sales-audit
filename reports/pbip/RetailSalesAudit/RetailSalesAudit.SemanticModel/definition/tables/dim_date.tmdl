@@ -1,0 +1,70 @@
+table dim_date
+	lineageTag: 6403ccdb-b5bf-4dcb-a73d-56c8fff93050
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: c820d97b-31be-4cf9-a899-f529c8c05dc7
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		lineageTag: 040259b7-907c-443a-8f78-8da8e858a803
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: dcd8a114-2600-46c0-b87c-bddab2dc6d8a
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column 'Month Number'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0cf2674b-0584-4948-9290-e54bb63f63d7
+		summarizeBy: none
+		sourceColumn: Month Number
+
+	column Month
+		dataType: string
+		lineageTag: ed511daa-5fd2-447c-b04a-8290ecd5a476
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Number'
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 012f6573-7fd6-4a80-97a5-6cbc6ecb3b8d
+		summarizeBy: none
+		sourceColumn: Year Month
+
+	column 'Day of Week'
+		dataType: string
+		lineageTag: a834bdfc-53c9-4e15-b910-deeedd5bf70b
+		summarizeBy: none
+		sourceColumn: Day of Week
+		sortByColumn: 'Day of Week Number'
+
+	column 'Day of Week Number'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 92dec50e-dae1-490a-925c-ee78f3c5d8a6
+		summarizeBy: none
+		sourceColumn: Day of Week Number
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"Month Number", Int64.Type}, {"Month", type text}, {"Year Month", type text}, {"Day of Week", type text}, {"Day of Week Number", Int64.Type}}, "en-US")
+				in
+				    Typed
+

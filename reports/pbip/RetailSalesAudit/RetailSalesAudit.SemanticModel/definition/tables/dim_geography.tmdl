@@ -1,0 +1,46 @@
+table dim_geography
+	lineageTag: c2955a10-160f-488d-984a-491bf2d93788
+
+	column GeoKey
+		dataType: int64
+		isHidden
+		lineageTag: 93c98f1c-1031-4221-b7cf-12af475ca374
+		summarizeBy: none
+		sourceColumn: GeoKey
+
+	column City
+		dataType: string
+		lineageTag: 8d636a22-1409-4fce-9b56-1db1b514edbc
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: 3695b563-4d3c-4e46-a222-569f0e38a5e6
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: State
+
+	column Region
+		dataType: string
+		lineageTag: f75fa0e7-702c-4ef6-b0b1-c0b896012a3c
+		summarizeBy: none
+		sourceColumn: Region
+
+	column 'In Both Years'
+		dataType: boolean
+		lineageTag: 049ea6a2-db3b-4c23-9c14-2e34fdfc3151
+		summarizeBy: none
+		sourceColumn: In Both Years
+
+	partition dim_geography = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_geography.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"GeoKey", Int64.Type}, {"City", type text}, {"State", type text}, {"Region", type text}, {"In Both Years", type logical}}, "en-US")
+				in
+				    Typed
+

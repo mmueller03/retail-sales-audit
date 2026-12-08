@@ -1,0 +1,16 @@
+relationship ea76d310-5414-5204-429f-ebe4d7203e70
+	fromColumn: fact_sales.Date
+	toColumn: dim_date.Date
+
+relationship b9b8da77-9aa9-e21b-bf45-4553ec1ae350
+	fromColumn: fact_sales.ProductKey
+	toColumn: dim_product.ProductKey
+
+relationship 94db5ddb-b263-e7c0-a376-5c40a0b19e64
+	fromColumn: fact_sales.RetailerKey
+	toColumn: dim_retailer.RetailerKey
+
+relationship f813bb40-e163-916a-392f-774ca4ffa81b
+	fromColumn: fact_sales.GeoKey
+	toColumn: dim_geography.GeoKey
+

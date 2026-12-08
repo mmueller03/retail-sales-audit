@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6feaac343cff8d63c0dc",
+  "displayName": "State detail",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterc75c78f0f57cd0fdf5fbc2d5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_geography"
+              }
+            },
+            "Property": "State"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "4ae56ce3c664e79cf7a0",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_Filterc75c78f0f57cd0fdf5fbc2d5",
+        "boundFilter": "Filterc75c78f0f57cd0fdf5fbc2d5",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_geography"
+              }
+            },
+            "Property": "State"
+          }
+        }
+      }
+    ]
+  }
+}

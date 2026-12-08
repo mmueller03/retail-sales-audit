@@ -1,0 +1,26 @@
+table dim_retailer
+	lineageTag: 6bba97b4-f455-4374-afc8-ae3e5ffcc8fa
+
+	column RetailerKey
+		dataType: int64
+		isHidden
+		lineageTag: 23fe98f1-c93e-49fa-b2c9-cf7d537bbe6a
+		summarizeBy: none
+		sourceColumn: RetailerKey
+
+	column Retailer
+		dataType: string
+		lineageTag: 5ad12bc4-6d30-4154-9d59-f03321bd29f8
+		summarizeBy: none
+		sourceColumn: Retailer
+
+	partition dim_retailer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_retailer.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"RetailerKey", Int64.Type}, {"Retailer", type text}}, "en-US")
+				in
+				    Typed
+

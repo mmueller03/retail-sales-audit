@@ -1,0 +1,104 @@
+table fact_sales
+	lineageTag: c56884f3-e800-4622-8c03-a1a010de1953
+
+	column SaleID
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: e25d780f-20a2-4915-8260-63631810d84a
+		summarizeBy: none
+		sourceColumn: SaleID
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6bd6d52e-1bb2-4eef-ab52-3fbe317a7dec
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RetailerKey
+		dataType: int64
+		isHidden
+		lineageTag: 95251fa2-4210-4c2e-ac06-32f2be34fc44
+		summarizeBy: none
+		sourceColumn: RetailerKey
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: e8a7e6c4-a458-42b4-aba5-0fb73ee0a1a1
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column GeoKey
+		dataType: int64
+		isHidden
+		lineageTag: 4e68b440-42cf-4a80-b891-f57c904ef7e4
+		summarizeBy: none
+		sourceColumn: GeoKey
+
+	column 'Sales Method'
+		dataType: string
+		lineageTag: f96d13ad-0598-4893-9a16-04339f881006
+		summarizeBy: none
+		sourceColumn: Sales Method
+
+	column 'Price per Unit'
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 09e93683-cfbd-4d7b-bb4a-0902c66cd976
+		summarizeBy: none
+		sourceColumn: Price per Unit
+
+	column 'Units Sold'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 02b3ed71-2126-4204-80a0-4193c0c06adf
+		summarizeBy: sum
+		sourceColumn: Units Sold
+
+	column 'Sales Amount'
+		dataType: decimal
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 1ef19371-03ab-4249-ac55-632bf9071d93
+		summarizeBy: sum
+		sourceColumn: Sales Amount
+
+	column 'Operating Margin'
+		dataType: double
+		lineageTag: f433f7d7-1ebd-4348-b6c0-f29d4be51e5e
+		summarizeBy: none
+		sourceColumn: Operating Margin
+
+	column 'Operating Profit'
+		dataType: decimal
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 09689b37-599f-4f91-b980-f5ade5bae0d7
+		summarizeBy: sum
+		sourceColumn: Operating Profit
+
+	column 'Sales As Reported'
+		dataType: decimal
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: cd90704e-0ab2-485f-abf9-fd6733a01404
+		summarizeBy: sum
+		sourceColumn: Sales As Reported
+
+	column 'Reported Matches Price x Units'
+		dataType: boolean
+		lineageTag: dd99d85e-2722-469f-9f82-9ba8758ef018
+		summarizeBy: none
+		sourceColumn: Reported Matches Price x Units
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales.csv"), [Delimiter = ",", Columns = 13, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SaleID", Int64.Type}, {"Date", type date}, {"RetailerKey", Int64.Type}, {"ProductKey", Int64.Type}, {"GeoKey", Int64.Type}, {"Sales Method", type text}, {"Price per Unit", Currency.Type}, {"Units Sold", Int64.Type}, {"Sales Amount", Currency.Type}, {"Operating Margin", type number}, {"Operating Profit", Currency.Type}, {"Sales As Reported", Currency.Type}, {"Reported Matches Price x Units", type logical}}, "en-US")
+				in
+				    Typed
+

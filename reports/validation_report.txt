@@ -1,0 +1,38 @@
+VALIDATION REPORT
+
+1. Reconcile to the source
+   [PASS] Fact table row count equals the source row count (9,648 rows)
+   [PASS] Units sold equal the source total (2,478,861)
+   [PASS] Sales Amount equals price x units summed over the source ($120,166,650)
+   [PASS] Sales As Reported equals the source Total Sales column ($899,902,125)
+
+2. Keys
+   [PASS] SaleID is unique
+   [PASS] dim_product[ProductKey] is unique
+   [PASS] Every fact row finds its ProductKey in dim_product
+   [PASS] dim_retailer[RetailerKey] is unique
+   [PASS] Every fact row finds its RetailerKey in dim_retailer
+   [PASS] dim_geography[GeoKey] is unique
+   [PASS] Every fact row finds its GeoKey in dim_geography
+   [PASS] dim_date[Date] is unique
+   [PASS] Every fact row finds its Date in dim_date
+   [PASS] Each retailer name appears once in dim_retailer
+   [PASS] Each city and state pair appears once in dim_geography
+
+3. Values
+   [PASS] No blank cells in the fact table
+   [PASS] Sales Amount equals Price per Unit x Units Sold on every row
+   [PASS] Operating Profit equals Sales Amount x Operating Margin on every row
+   [PASS] Price is positive and units are never negative
+   [PASS] Operating Margin is between 0 and 1
+   [PASS] Every flagged row is reported at exactly 10 times price x units (3,886 rows flagged)
+   [PASS] Every unflagged row matches, or has zero units
+   [PASS] Sales Method holds only In-store, Online and Outlet
+
+4. Coverage
+   [PASS] Every invoice date falls inside the date table
+   [PASS] The date table has no gaps (731 days)
+   [PASS] Joining all four lookup tables keeps the row count
+   [PASS] The 'In Both Years' flag matches the states with invoices in 2020 and 2021 (5 states)
+
+ALL CHECKS PASSED

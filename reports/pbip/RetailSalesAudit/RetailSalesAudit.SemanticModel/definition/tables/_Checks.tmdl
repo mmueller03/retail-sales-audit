@@ -1,0 +1,75 @@
+table _Checks
+	lineageTag: 91c6d5d3-ebf4-4c43-b2a6-9fef918b878e
+
+	column Check
+		dataType: string
+		lineageTag: 24404053-d2de-498b-8f68-6231478373aa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Check]
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 0cc6c2fb-f406-4147-9cfe-695da8213957
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Order]
+
+	column Expected
+		dataType: string
+		lineageTag: 9c039d70-0180-493e-8dc8-95c414b07a99
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Expected]
+
+	column 'Expected Value'
+		dataType: double
+		isHidden
+		lineageTag: 53b7f8c8-16c5-44a5-ad17-554b13ae886e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Expected Value]
+
+	column Decimals
+		dataType: int64
+		isHidden
+		lineageTag: 937f505a-bc6c-4baa-bcc9-416c036d089b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Decimals]
+
+	column Format
+		dataType: string
+		isHidden
+		lineageTag: b23624f7-dfc6-4c8d-85b2-d7023cb92632
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Format]
+
+	partition _Checks = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Check", STRING, "Order", INTEGER, "Expected", STRING,
+				    "Expected Value", DOUBLE, "Decimals", INTEGER, "Format", STRING,
+				    {
+				        { "Total Sales", 1, "$120,166,650", 120166650.0, 0, "$#,0" },
+				        { "Units Sold", 2, "2,478,861", 2478861.0, 0, "#,0" },
+				        { "Operating Profit", 3, "$47,224,968", 47224968.0, 0, "$#,0" },
+				        { "Operating Margin %", 4, "39.3%", 0.393, 3, "0.0%" },
+				        { "Avg Price per Unit", 5, "$48.48", 48.48, 2, "$#,0.00" },
+				        { "Sales As Reported", 6, "$899,902,125", 899902125.0, 0, "$#,0" },
+				        { "Overstatement", 7, "$779,735,475", 779735475.0, 0, "$#,0" },
+				        { "Rows Not Matching", 8, "3,886", 3886.0, 0, "#,0" },
+				        { "Active States", 9, "50", 50.0, 0, "#,0" },
+				        { "Sales YoY % (2021)", 10, "+295.8%", 2.958, 3, "+0.0%;-0.0%" },
+				        { "Same States YoY % (2021)", 11, "+27.7%", 0.277, 3, "+0.0%;-0.0%" },
+				        { "Online sales", 12, "$44,965,657", 44965657.0, 0, "$#,0" },
+				        { "West region sales", 13, "$36,436,157", 36436157.0, 0, "$#,0" },
+				        { "West Gear sales", 14, "$32,409,558", 32409558.0, 0, "$#,0" },
+				        { "New York state sales", 15, "$8,670,464", 8670464.0, 0, "$#,0" }
+				    }
+				)
+

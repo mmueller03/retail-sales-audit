@@ -1,0 +1,87 @@
+ANSWER KEY
+Period: 2020-01-01 to 2021-12-31
+
+Card totals with no filters
+Total Sales           $120,166,650
+Units Sold               2,478,861
+Operating Profit       $47,224,968
+Operating Margin %           39.3%
+Avg Price per Unit          $48.48
+Sales As Reported     $899,902,125
+Overstatement         $779,735,475
+Rows Not Matching            3,886
+Active States                   50
+
+By sales method
+                   Sales      Profit     Reported Margin Share of sales
+Sales Method                                                           
+Online       $44,965,657 $19,552,538 $247,672,882  43.5%          37.4%
+Outlet       $39,536,618 $14,913,301 $295,585,493  37.7%          32.9%
+In-store     $35,664,375 $12,759,129 $356,643,750  35.8%          29.7%
+
+By region
+                Sales      Profit     Reported Margin Share of sales
+Region                                                              
+West      $36,436,157 $13,017,584 $269,943,182  35.7%          30.3%
+Northeast $25,078,267  $9,732,774 $186,324,067  38.8%          20.9%
+Southeast $21,374,436  $8,393,059 $163,171,236  39.3%          17.8%
+South     $20,603,356  $9,221,605 $144,663,181  44.8%          17.1%
+Midwest   $16,674,434  $6,859,945 $135,800,459  41.1%          13.9%
+
+By retailer
+                    Sales      Profit     Reported Margin Share of sales
+Retailer                                                                
+West Gear     $32,409,558 $12,196,891 $242,964,333  37.6%          27.0%
+Foot Locker   $29,024,945 $11,317,027 $220,094,720  39.0%          24.2%
+Sports Direct $24,616,622 $10,641,609 $182,470,997  43.2%          20.5%
+Kohl's        $13,512,453  $5,182,260 $102,114,753  38.4%          11.2%
+Walmart       $10,506,085  $3,902,749  $74,558,410  37.1%           8.7%
+Amazon        $10,096,987  $3,984,432  $77,698,912  39.5%           8.4%
+
+By product
+                                Sales      Profit     Reported Margin Share of sales
+Product                                                                             
+Men's Street Footwear     $27,680,769 $11,629,046 $208,826,244  42.0%          23.0%
+Women's Apparel           $23,870,985  $9,685,221 $179,038,860  40.6%          19.9%
+Men's Athletic Footwear   $20,577,180  $7,437,457 $153,673,680  36.1%          17.1%
+Women's Street Footwear   $17,201,563  $6,494,017 $128,002,813  37.8%          14.3%
+Men's Apparel             $16,520,632  $6,381,405 $123,728,632  38.6%          13.7%
+Women's Athletic Footwear $14,315,521  $5,597,822 $106,631,896  39.1%          11.9%
+
+Top 10 states by sales
+State
+New York          $8,670,464
+California        $8,580,508
+Florida           $7,820,589
+Texas             $6,612,371
+South Carolina    $3,593,112
+Louisiana         $3,377,031
+Washington        $3,222,093
+Virginia          $3,074,415
+Oregon            $3,047,049
+Nevada            $2,981,134
+
+Top 10 cities by sales
+City           State         
+New York       New York          $5,676,160
+San Francisco  California        $4,929,220
+Orlando        Florida           $3,946,476
+Miami          Florida           $3,874,113
+Los Angeles    California        $3,651,288
+Houston        Texas             $3,629,632
+Charleston     South Carolina    $3,593,112
+New Orleans    Louisiana         $3,377,031
+Seattle        Washington        $3,222,093
+Richmond       Virginia          $3,074,415
+
+By year
+      Rows  States       Sales Sales per Active State
+Date                                                 
+2020  1302       9 $24,237,325             $2,693,036
+2021  8346      46 $95,929,325             $2,085,420
+
+Growth from 2020 to 2021 depends on what is compared, so the report presents none of these as a finding
+   Sales YoY %, all rows:                              +295.8%
+   Same States YoY %, states in both years:            +27.7%   (5 comparable groups)
+   Same state and calendar month (text box only):      -55.3%   (14 comparable groups)
+   Same state, month and retailer (text box only):     +16.2%   (1 comparable groups)

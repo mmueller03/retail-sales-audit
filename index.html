@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Sales Audit and Power BI Report — Presentation &amp; Notes</title>
+<meta name="description" content="An audit of 9,648 retail invoices in Python and a Power BI report on the corrected data. Slides with the full speaker script.">
+<style>
+  :root {
+    --ink: #0f3550;
+    --ink-deep: #0b2638;
+    --mint: #1ba1e2;
+    --paper: #f6f8f8;
+    --line: #d8e2e2;
+    --muted: #5b7077;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.65 "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    color: var(--ink-deep);
+    background: var(--paper);
+  }
+  header {
+    background: var(--ink);
+    color: #fff;
+    padding: 22px 28px;
+  }
+  header h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+  header p { margin: 4px 0 0; font-size: 0.86rem; color: #a9cbe0; }
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(300px, 27rem) 1fr;
+    gap: 0;
+    min-height: calc(100vh - 84px);
+  }
+  .notes {
+    padding: 30px 28px 60px;
+    border-right: 1px solid var(--line);
+    background: #fff;
+  }
+  .kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mint);
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .notes h2 { margin: 0 0 20px; font-size: 1.3rem; line-height: 1.3; letter-spacing: -0.01em; }
+  .script { white-space: pre-wrap; color: #24454c; }
+  .script.empty { color: var(--muted); font-style: italic; }
+  .stage {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    background: var(--paper);
+  }
+  .stage img {
+    width: 100%;
+    max-width: 1100px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(7,44,51,.08), 0 12px 32px rgba(7,44,51,.14);
+    display: block;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 1100px;
+  }
+  button {
+    font: inherit;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { border-color: var(--mint); color: var(--mint); }
+  button:disabled { opacity: .38; cursor: default; }
+  .count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .9rem; }
+  .dots { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+  .dots button {
+    width: 26px; height: 26px; padding: 0; border-radius: 6px;
+    font-size: .72rem; color: var(--muted);
+  }
+  .dots button[aria-current="true"] {
+    background: var(--ink); color: #fff; border-color: var(--ink);
+  }
+  .hint { color: var(--muted); font-size: .82rem; margin: 0; }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; }
+    .notes { order: 2; border-right: none; border-top: 1px solid var(--line); }
+    .stage { order: 1; padding: 18px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #0e1f23; --line: #1e3940; --muted: #8aa8ae; --ink-deep: #e8f2f2; }
+    body { color: var(--ink-deep); }
+    .notes { background: #13283a; }
+    .script { color: #cbdde0; }
+    button { background: #13283a; color: #e8f2f2; }
+    .dots button[aria-current="true"] { background: var(--mint); color: #0b2638; border-color: var(--mint); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Retail Sales Audit and Power BI Report</h1>
+  <p>Python data quality audit &middot; Power BI, Power Query and DAX &middot; public practice data, not official Adidas figures &middot; <a href="https://github.com/mmueller03/retail-sales-audit" style="color:inherit">analysis on GitHub</a></p>
+</header>
+
+<div class="wrap">
+  <aside class="notes">
+    <p class="kicker" id="kicker"></p>
+    <h2 id="title"></h2>
+    <div class="script" id="script"></div>
+  </aside>
+
+  <main class="stage">
+    <img id="slide" alt="" >
+    <div class="bar">
+      <button id="prev" type="button">&larr; Prev</button>
+      <button id="next" type="button">Next &rarr;</button>
+      <span class="count"><span id="cur">1</span> / 12</span>
+      <div class="dots" id="dots"></div>
+    </div>
+    <p class="hint">Use the arrow keys to move between slides.</p>
+  </main>
+</div>
+
+<script>
+const SLIDES = [{"n": 1, "kicker": "", "title": "Can these sales numbers be trusted?", "notes": "This project starts with a simple question a manager would ask before using any dashboard: can these sales numbers be trusted?\nThe data is a public Kaggle file of Adidas US sales: 9,648 invoice lines for six retailers in 2020 and 2021.\nIt is a practice dataset, not an official Adidas record, so I treat the figures as illustrative.\nThe point of the project is the method: audit the data first, then model it, then report on it."}, {"n": 2, "kicker": "THE ANSWER", "title": "No. The file reports $900M of sales, but the invoices support $120M", "notes": "The short answer is no, not as delivered.\nThe file's sales column adds up to about $900 million, but the price and units on each invoice only support about $120 million.\nFixing that changes the story in two ways.\nFirst, online becomes the largest sales channel, not in-store.\nSecond, the big jump in sales from 2020 to 2021 turns out to be more states appearing in the data, not more demand, so I don't report a growth number at all."}, {"n": 3, "kicker": "APPROACH", "title": "Audit first, then model, then report", "notes": "I followed the same order on every step.\nFirst I profiled the raw file in Python without changing anything.\nThen I audited it: I checked every sales total against price times units, and I wrote down nine cleaning decisions, each with a reason.\nNext, Power Query loads the clean tables into a star schema in Power BI: one sales table in the middle and four lookup tables around it.\nI wrote 20 DAX measures, and the report recomputes 15 key figures and checks them against the Python results.\nThe raw file is never edited, and 27 Python checks confirm the clean tables still reconcile to the source."}, {"n": 4, "kicker": "FINDING 1", "title": "The sales column is ten times too high on 40% of rows", "notes": "The first finding is the big one.\nOn 5,758 rows, sales equal price times units, as they should.\nOn the other 3,886 rows, sales are exactly ten times price times units, including every in-store row.\nPrice and units are the two numbers recorded directly, and their product gives a believable invoice. A flat factor of exactly ten looks like an entry or export error.\nSo I rebuilt sales from price and units, kept the reported figure next to it for comparison, and rebuilt profit the same way, because profit carried the same error."}, {"n": 5, "kicker": "FINDING 2", "title": "Fixing the error flips which channel looks biggest", "notes": "This is why the error matters for decisions, not just accounting.\nBecause every in-store row was inflated, the raw file makes in-store look like the biggest channel, at almost 40% of sales.\nCorrected, online is the largest channel at 37%, and it also has the best margin at 43.5%. In-store drops to last.\nA manager reading the original numbers would put money behind the wrong channel."}, {"n": 6, "kicker": "FINDING 3", "title": "The \"growth\" is more states entering the data, not more demand", "notes": "The third finding is about growth.\nOn all rows, sales rose 296% from 2020 to 2021. That sounds great, but the data covers 9 states in 2020 and 46 in 2021.\nIf I compare only the 5 states that appear in both years, growth is 28%. If I compare the same state in the same month, it is minus 55%.\nA number that changes sign depending on what you compare is not a finding, so the report shows the count of active states beside every trend instead of a growth number."}, {"n": 7, "kicker": "DATA MODEL", "title": "A star schema: one fact table, four lookup tables", "notes": "Here is how the Power BI model is built.\nThe sales table in the middle has one row per invoice. Around it are four lookup tables: dates, products, retailers and locations.\nTwo fixes from the audit show up here. The file's retailer ID is shared by different retailers, so I built the key from the retailer name. And two city names, Charleston and Portland, exist in two states, so the location key is city plus state.\nThe measures are simple on purpose. Total Sales is the corrected sum, Overstatement is reported minus corrected, and Same States YoY compares only states that have data in both years."}, {"n": 8, "kicker": "REPORT · OVERVIEW", "title": "Overview: $120M supported by price × units", "notes": "This is the first page of the report.\nThe cards across the top show the corrected totals: $120 million in sales, $47 million in operating profit and a 39% margin.\nThe trend chart shows sales next to the number of active states, so a reader can see that the jump in 2021 lines up with new states entering the data.\nThe slicers on the right filter every visual by year, region, retailer and sales method."}, {"n": 9, "kicker": "REPORT · DATA QUALITY", "title": "The data quality page shows where the $780M comes from", "notes": "The data quality page tells the audit story inside the report itself.\nIt shows reported sales next to corrected sales, the $780 million overstatement and the 3,886 rows that don't match.\nThe waterfall chart breaks the overstatement down by channel, and the text box explains what was wrong, what I did, and what I would ask the data owner."}, {"n": 10, "kicker": "REPORT · PRODUCTS AND RETAILERS", "title": "Men's street footwear leads on both sales and margin", "notes": "The products and retailers page answers the original business question on the corrected numbers.\nMen's street footwear is the largest product and also has the highest margin.\nWest Gear and Foot Locker are the largest retailers, and Sports Direct has the best margin.\nRight-clicking any state opens a drill-through page with that state's detail."}, {"n": 11, "kicker": "VALIDATION", "title": "15 of 15 report figures match the Python audit", "notes": "The last page checks the report against the Python audit.\nEach row recomputes a figure in DAX and compares it with the answer key that Python wrote: totals, margin, the overstatement, channel and state sales.\nAll 15 match. That means the dashboard and the audit agree, so anyone using the report can trust that the numbers on the page are the corrected ones."}, {"n": 12, "kicker": "NEXT STEPS", "title": "Questions for the data owner before anyone reports from this file", "notes": "Before anyone reports from this file, I would take four things to the data owner.\nFirst, how was Total Sales calculated for in-store rows? The export needs to match price times units.\nSecond, why do most states appear only in 2021? Until coverage is complete, growth should only be reported for states present in both periods.\nThird, add the price times units check to every refresh, so an error like this is caught before it reaches a dashboard.\nAnd fourth, use the corrected channel view for planning: online is the largest and most profitable channel."}];
+let i = 0;
+
+const el = {
+  img: document.getElementById('slide'),
+  kicker: document.getElementById('kicker'),
+  title: document.getElementById('title'),
+  script: document.getElementById('script'),
+  cur: document.getElementById('cur'),
+  prev: document.getElementById('prev'),
+  next: document.getElementById('next'),
+  dots: document.getElementById('dots'),
+};
+
+SLIDES.forEach((s, idx) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = s.n;
+  b.addEventListener('click', () => show(idx));
+  el.dots.appendChild(b);
+});
+
+function show(next) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, next));
+  const s = SLIDES[i];
+  el.img.src = 'slides/slide-' + String(s.n).padStart(2, '0') + '.png';
+  el.img.alt = 'Slide ' + s.n + ': ' + s.title;
+  el.kicker.textContent = s.kicker;
+  el.title.textContent = s.title;
+  el.script.textContent = s.notes || 'No speaker notes for this slide.';
+  el.script.classList.toggle('empty', !s.notes);
+  el.cur.textContent = s.n;
+  el.prev.disabled = i === 0;
+  el.next.disabled = i === SLIDES.length - 1;
+  [...el.dots.children].forEach((b, idx) =>
+    b.setAttribute('aria-current', idx === i ? 'true' : 'false'));
+  location.hash = 'slide-' + s.n;
+}
+
+el.prev.addEventListener('click', () => show(i - 1));
+el.next.addEventListener('click', () => show(i + 1));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') { show(i - 1); }
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+});
+
+const start = parseInt((location.hash.match(/slide-(\d+)/) || [])[1], 10);
+show(Number.isFinite(start) ? start - 1 : 0);
+</script>
+</body>
+</html>

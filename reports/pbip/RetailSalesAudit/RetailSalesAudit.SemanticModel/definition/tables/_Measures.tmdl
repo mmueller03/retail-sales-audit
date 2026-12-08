@@ -1,0 +1,134 @@
+table _Measures
+	lineageTag: b00d41e5-5457-4042-9ff4-b6b6007402d8
+
+	measure 'Total Sales' = SUM ( fact_sales[Sales Amount] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 15cf0594-38ec-4a19-b19f-a944a776a8d3
+
+	measure 'Units Sold' = SUM ( fact_sales[Units Sold] )
+		formatString: #,0
+		lineageTag: c9b498d7-9ce1-4ef9-a119-eae181dbe84e
+
+	measure 'Operating Profit' = SUM ( fact_sales[Operating Profit] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 9eb20e6d-400d-4979-99d4-e61bc373f75a
+
+	measure 'Operating Margin %' = DIVIDE ( [Operating Profit], [Total Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d1098961-2b45-4134-9b26-8b8eeaa8ff6f
+
+	measure 'Avg Price per Unit' = DIVIDE ( [Total Sales], [Units Sold] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: db03ecf8-2d4b-490a-ac07-10ef86ee6d6b
+
+	measure 'Active States' = CALCULATE ( DISTINCTCOUNT ( dim_geography[State] ), fact_sales )
+		formatString: #,0
+		lineageTag: 897d617a-2f9f-4ca7-97de-9e061f4f293d
+
+	measure 'Sales per Active State' = DIVIDE ( [Total Sales], [Active States] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 618dfd73-7606-43e0-92ac-493b528ed571
+
+	measure 'Sales Prior Year' = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 2be2cb17-cb07-4d7f-ba4e-503e6247c49f
+
+	measure 'Sales YoY %' = DIVIDE ( [Total Sales] - [Sales Prior Year], [Sales Prior Year] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 172a75d9-c4e8-42a2-9c67-038658cf13ea
+
+	measure 'Sales YTD' = TOTALYTD ( [Total Sales], dim_date[Date] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 27c429eb-2ebf-4659-896e-7cd35d1855da
+
+	measure 'Same States Sales' = CALCULATE ( [Total Sales], dim_geography[In Both Years] = TRUE () )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 96eaae06-12a6-452d-9713-cde1340e6b12
+
+	measure 'Same States YoY %' =
+			VAR PriorYear =
+			    CALCULATE ( [Same States Sales], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+			RETURN
+			    DIVIDE ( [Same States Sales] - PriorYear, PriorYear )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: ef4f0fc9-f0dc-4814-9c0d-3c1560b0ef2b
+
+	measure 'Share of Sales' = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALLSELECTED () ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f502d682-ee9c-41e1-85de-d380731eab71
+
+	measure 'Sales As Reported' = SUM ( fact_sales[Sales As Reported] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 6096c963-3427-495f-b3ca-fe41b443b92a
+
+	measure Overstatement = [Sales As Reported] - [Total Sales]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 464faa83-562c-4224-bfea-04393d9f5362
+
+	measure 'Rows Not Matching' =
+			CALCULATE (
+			    COUNTROWS ( fact_sales ),
+			    fact_sales[Reported Matches Price x Units] = FALSE ()
+			)
+		formatString: #,0
+		lineageTag: fcaf0101-a517-4707-a6e2-d8025c1d0a9b
+
+	/// The report's own DAX value for the check on this row
+	measure 'Actual Value' =
+			SWITCH (
+			    SELECTEDVALUE ( _Checks[Check] ),
+			    "Total Sales", [Total Sales],
+			    "Units Sold", [Units Sold],
+			    "Operating Profit", [Operating Profit],
+			    "Operating Margin %", [Operating Margin %],
+			    "Avg Price per Unit", [Avg Price per Unit],
+			    "Sales As Reported", [Sales As Reported],
+			    "Overstatement", [Overstatement],
+			    "Rows Not Matching", [Rows Not Matching],
+			    "Active States", [Active States],
+			    "Sales YoY % (2021)", CALCULATE ( [Sales YoY %], dim_date[Year] = 2021 ),
+			    "Same States YoY % (2021)", CALCULATE ( [Same States YoY %], dim_date[Year] = 2021 ),
+			    "Online sales", CALCULATE ( [Total Sales], fact_sales[Sales Method] = "Online" ),
+			    "West region sales", CALCULATE ( [Total Sales], dim_geography[Region] = "West" ),
+			    "West Gear sales", CALCULATE ( [Total Sales], dim_retailer[Retailer] = "West Gear" ),
+			    "New York state sales", CALCULATE ( [Total Sales], dim_geography[State] = "New York" )
+			)
+		formatString: #,0.00
+		lineageTag: bbd62271-5046-40ec-840f-3c85c436766c
+
+	measure Actual =
+			IF (
+			    HASONEVALUE ( _Checks[Check] ),
+			    FORMAT ( [Actual Value], SELECTEDVALUE ( _Checks[Format] ) )
+			)
+		lineageTag: d0a8bf7d-9e1b-4481-9d10-29ed2f1d4fc2
+
+	/// PASS when the DAX value matches the answer key to the key's rounding
+	measure Status =
+			VAR a = [Actual Value]
+			VAR e = SELECTEDVALUE ( _Checks[Expected Value] )
+			VAR tol = POWER ( 10, - SELECTEDVALUE ( _Checks[Decimals] ) ) / 2 + 1E-9
+			RETURN
+			    IF (
+			        HASONEVALUE ( _Checks[Check] ),
+			        IF ( NOT ISBLANK ( a ) && ABS ( a - e ) <= tol, "PASS", "FAIL" )
+			    )
+		lineageTag: 75853621-bde7-4534-8065-1f9934f3aa67
+
+	measure 'Checks Passed' =
+			VAR passed = COUNTROWS ( FILTER ( VALUES ( _Checks[Check] ), [Status] = "PASS" ) ) + 0
+			RETURN passed & " of " & COUNTROWS ( _Checks ) & " checks pass"
+		lineageTag: 081e2940-6bf7-4557-a576-4101bf93ef0d
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 329f8406-9af3-4917-b4c3-30fc0f99d0e7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = DATATABLE ( "Placeholder", INTEGER, { { 0 } } )
+

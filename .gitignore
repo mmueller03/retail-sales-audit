@@ -1,0 +1,8 @@
+# The source file belongs to its publisher. Download it with the steps in docs/02_data_sources.md.
+data/raw/*
+!data/raw/README.md
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

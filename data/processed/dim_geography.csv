@@ -1,0 +1,55 @@
+GeoKey,City,State,Region,In Both Years
+1,Chicago,Illinois,Midwest,False
+2,Indianapolis,Indiana,Midwest,False
+3,Des Moines,Iowa,Midwest,False
+4,Wichita,Kansas,Midwest,False
+5,Detroit,Michigan,Midwest,False
+6,Minneapolis,Minnesota,Midwest,False
+7,St. Louis,Missouri,Midwest,False
+8,Billings,Montana,Midwest,False
+9,Omaha,Nebraska,Midwest,False
+10,Fargo,North Dakota,Midwest,False
+11,Columbus,Ohio,Midwest,False
+12,Sioux Falls,South Dakota,Midwest,False
+13,Milwaukee,Wisconsin,Midwest,False
+14,Hartford,Connecticut,Northeast,False
+15,Wilmington,Delaware,Northeast,False
+16,Portland,Maine,Northeast,False
+17,Baltimore,Maryland,Northeast,False
+18,Boston,Massachusetts,Northeast,False
+19,Manchester,New Hampshire,Northeast,False
+20,Newark,New Jersey,Northeast,False
+21,Albany,New York,Northeast,True
+22,New York,New York,Northeast,True
+23,Philadelphia,Pennsylvania,Northeast,True
+24,Providence,Rhode Island,Northeast,False
+25,Burlington,Vermont,Northeast,False
+26,Charleston,West Virginia,Northeast,False
+27,Birmingham,Alabama,South,False
+28,Little Rock,Arkansas,South,False
+29,New Orleans,Louisiana,South,False
+30,Jackson,Mississippi,South,False
+31,Oklahoma City,Oklahoma,South,False
+32,Knoxville,Tennessee,South,False
+33,Dallas,Texas,South,True
+34,Houston,Texas,South,True
+35,Miami,Florida,Southeast,True
+36,Orlando,Florida,Southeast,True
+37,Atlanta,Georgia,Southeast,False
+38,Louisville,Kentucky,Southeast,False
+39,Charlotte,North Carolina,Southeast,False
+40,Charleston,South Carolina,Southeast,False
+41,Richmond,Virginia,Southeast,False
+42,Anchorage,Alaska,West,False
+43,Phoenix,Arizona,West,False
+44,Los Angeles,California,West,True
+45,San Francisco,California,West,True
+46,Denver,Colorado,West,False
+47,Honolulu,Hawaii,West,False
+48,Boise,Idaho,West,False
+49,Las Vegas,Nevada,West,False
+50,Albuquerque,New Mexico,West,False
+51,Portland,Oregon,West,False
+52,Salt Lake City,Utah,West,False
+53,Seattle,Washington,West,False
+54,Cheyenne,Wyoming,West,False
