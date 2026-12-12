@@ -107,6 +107,8 @@
     button { background: #13283a; color: #e8f2f2; }
     .dots button[aria-current="true"] { background: var(--mint); color: #0b2638; border-color: var(--mint); }
   }
+  .repo-link { margin: 18px 0 0; padding: 14px 18px; border-radius: 10px; background: #e8f3fb; font-size: 17px; }
+  .repo-link a { color: var(--ink); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -130,6 +132,7 @@
       <span class="count"><span id="cur">1</span> / 12</span>
       <div class="dots" id="dots"></div>
     </div>
+    <p class="repo-link" id="repolink" hidden>That's the end of the presentation. <a href="https://github.com/mmueller03/retail-sales-audit">See the code, data and full write-up on GitHub &rarr;</a></p>
     <p class="hint">Use the arrow keys to move between slides.</p>
   </main>
 </div>
@@ -147,6 +150,7 @@ const el = {
   prev: document.getElementById('prev'),
   next: document.getElementById('next'),
   dots: document.getElementById('dots'),
+  repolink: document.getElementById('repolink'),
 };
 
 SLIDES.forEach((s, idx) => {
@@ -169,6 +173,7 @@ function show(next) {
   el.cur.textContent = s.n;
   el.prev.disabled = i === 0;
   el.next.disabled = i === SLIDES.length - 1;
+  el.repolink.hidden = i !== SLIDES.length - 1;
   [...el.dots.children].forEach((b, idx) =>
     b.setAttribute('aria-current', idx === i ? 'true' : 'false'));
   location.hash = 'slide-' + s.n;
